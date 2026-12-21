@@ -1,0 +1,1874 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #e8d8bb;
+  color: #513b2b;
+}
+
+button {
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+.birthday-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #fff9e9, transparent 45%),
+    linear-gradient(135deg, #e8d7b8, #f5ead5, #d8c3a0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* WELCOME AND LETTER CARDS */
+
+.welcome-page,
+.surprise-page {
+  width: 100%;
+  max-width: 650px;
+  min-height: 520px;
+  padding: 50px 35px;
+  background: #fff8e9;
+  border: 1px solid #c7ad86;
+  box-shadow: 0 12px 35px rgba(75, 48, 25, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 23px;
+  position: relative;
+  z-index: 1;
+}
+
+/* TEXT */
+
+h1 {
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.3;
+  color: #70452f;
+  letter-spacing: 2px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #80634a;
+}
+
+.small-heading {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #a17b55;
+}
+
+.decoration {
+  font-size: 30px;
+  color: #b18b60;
+}
+
+.stamp {
+  border: 1px dashed #a17b55;
+  padding: 10px 18px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transform: rotate(-4deg);
+  color: #80583a;
+}
+
+.bottom-note {
+  margin-top: 15px;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* BUTTONS */
+
+.welcome-page button,
+.back-button {
+  background: #79543b;
+  color: #fff8e9;
+  border: 1px solid #5d3e2c;
+  padding: 15px 28px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.welcome-page button:hover,
+.back-button:hover {
+  background: #503522;
+  transform: translateY(-3px);
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  padding: 25px;
+}
+
+.envelope {
+  position: relative;
+  width: 160px;
+  height: 110px;
+  border: 2px solid #765239;
+  border-radius: 5px;
+  background: #c69b6b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: float 2s ease-in-out infinite;
+  transition: transform 0.3s ease;
+  box-shadow: 0 9px 15px rgba(75, 48, 25, 0.2);
+}
+
+.envelope span {
+  font-size: 65px;
+  color: #fff2d9;
+}
+
+.envelope:hover {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.envelope.opened {
+  animation: pop 0.45s ease;
+}
+
+.seal {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  background: #784333;
+  color: #f8dfb6;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25) rotate(8deg); }
+  100% { transform: scale(1); }
+}
+
+/* LETTER */
+
+.letter-preview {
+  background: #f5e8ce;
+  border: 1px solid #b99b70;
+  padding: 30px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(75, 48, 25, 0.15);
+  animation: reveal 0.7s ease;
+  text-align: left;
+}
+
+.letter-preview h2 {
+  margin: 15px 0;
+  color: #70452f;
+  font-size: 24px;
+}
+
+.letter-preview p {
+  margin-bottom: 12px;
+}
+
+.letter-date {
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.signature {
+  font-style: italic;
+  text-align: right;
+  margin-top: 20px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.click-note {
+  font-size: 13px;
+  font-style: italic;
+}
+
+.back-button {
+  margin-top: 10px;
+}
+
+/* ==========================
+   THE BIRTHDAY CAKE
+========================== */
+
+.cake-page {
+  width: 100%;
+  max-width: 650px;
+  min-height: 650px;
+  padding: 45px 25px;
+  background: #fff8e9;
+  border: 1px solid #c7ad86;
+  box-shadow: 0 12px 35px rgba(75, 48, 25, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 17px;
+  position: relative;
+  z-index: 1;
+}
+
+.cake-instruction {
+  font-style: italic;
+}
+
+/* CAKE SCENE */
+
+.cake-scene {
+  width: 100%;
+  max-width: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding-top: 10px;
+  margin: 15px 0;
+  filter: drop-shadow(0 12px 9px rgba(75, 48, 25, 0.12));
+}
+
+/* CANDLES */
+
+.candles {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+  height: 85px;
+  position: relative;
+  z-index: 3;
+}
+
+.candle {
+  width: 19px;
+  height: 65px;
+  background: repeating-linear-gradient(
+    135deg,
+    #f7dfb6,
+    #f7dfb6 7px,
+    #a96f55 7px,
+    #a96f55 10px
+  );
+  border: 1px solid #87583e;
+  border-radius: 5px 5px 2px 2px;
+  position: relative;
+  padding: 0;
+  box-shadow: 2px 2px 4px rgba(60, 35, 20, 0.15);
+}
+
+.candle:hover {
+  transform: translateY(-5px);
+}
+
+.candle.unlit {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.flame {
+  position: absolute;
+  width: 17px;
+  height: 25px;
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    #fff6a5 0%,
+    #ffb52e 45%,
+    #d65a20 100%
+  );
+  border-radius: 50% 50% 45% 45%;
+  top: -29px;
+  left: 0;
+  box-shadow: 0 0 13px #ffbd50;
+  animation: flicker 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    transform: rotate(-7deg) scale(0.9);
+    box-shadow: 0 0 8px #ffbd50;
+  }
+  to {
+    transform: rotate(7deg) scale(1.08);
+    box-shadow: 0 0 18px #ffbd50;
+  }
+}
+
+.smoke {
+  position: absolute;
+  top: -25px;
+  left: -4px;
+  font-size: 22px;
+  color: #aaa19a;
+  animation: smoke 1.5s ease-out forwards;
+}
+
+@keyframes smoke {
+  from {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+/* TOP CAKE LAYER */
+
+.cake-top {
+  width: 235px;
+  height: 48px;
+  background: linear-gradient(
+    to bottom,
+    #fff0d6 0%,
+    #f3d8b0 75%,
+    #d8ad7e 100%
+  );
+  border: 2px solid #bd8d65;
+  border-radius: 50% 50% 12px 12px / 30% 30% 12px 12px;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset 0 5px 9px rgba(255,255,255,0.65);
+}
+
+.icing-drip {
+  position: absolute;
+  top: 25px;
+  width: 22px;
+  background: #fff0d6;
+  border-radius: 0 0 12px 12px;
+  border: 1px solid #e5c49a;
+}
+
+.drip-one {
+  left: 35px;
+  height: 25px;
+}
+
+.drip-two {
+  left: 105px;
+  height: 17px;
+}
+
+.drip-three {
+  right: 30px;
+  height: 29px;
+}
+
+/* MIDDLE LAYER */
+
+.cake-middle {
+  width: 270px;
+  height: 58px;
+  background: linear-gradient(
+    to right,
+    #a9694d,
+    #d29b70,
+    #b87956
+  );
+  border: 2px solid #8c563d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: inset 0 7px 10px rgba(255,255,255,0.15);
+}
+
+.cake-decoration {
+  color: #f8e4bb;
+  font-size: 19px;
+  letter-spacing: 2px;
+  text-shadow: 1px 2px 2px rgba(70, 35, 20, 0.3);
+}
+
+/* BOTTOM LAYER */
+
+.cake-bottom {
+  width: 300px;
+  height: 65px;
+  background: linear-gradient(
+    to right,
+    #70402f,
+    #a9684c,
+    #804833
+  );
+  border: 2px solid #603626;
+  border-radius: 0 0 15px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 8px 12px rgba(255,255,255,0.12);
+}
+
+/* PLATE */
+
+.cake-plate {
+  width: 330px;
+  height: 17px;
+  background: linear-gradient(
+    to bottom,
+    #fff4dc,
+    #c6a77d
+  );
+  border: 2px solid #ad8962;
+  border-radius: 50%;
+  margin-top: -2px;
+  box-shadow: 0 5px 8px rgba(65, 40, 20, 0.15);
+}
+
+.candle-count {
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* CELEBRATION */
+
+.celebration {
+  position: relative;
+  padding: 20px;
+  animation: reveal 0.7s ease;
+}
+
+.celebration h2 {
+  color: #805039;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.final-note {
+  font-style: italic;
+  margin: 12px 0;
+}
+
+.celebration button {
+  background: #79543b;
+  color: #fff8e9;
+  border: 1px solid #5d3e2c;
+  padding: 13px 24px;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.confetti {
+  position: absolute;
+  inset: -50px -100px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti span {
+  position: absolute;
+  left: calc((var(--i) * 17) % 100%);
+  top: -15px;
+  width: 8px;
+  height: 12px;
+  background: #b88b5a;
+  animation: fall 2.5s ease-in forwards;
+  animation-delay: var(--delay);
+}
+
+.confetti span:nth-child(3n) {
+  background: #c77b78;
+}
+
+.confetti span:nth-child(3n + 1) {
+  background: #e5c99b;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 260px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* CURSOR PARTICLES */
+
+.cursor-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: scatter 0.8s ease-out forwards;
+}
+
+@keyframes scatter {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        calc(-50% + var(--dy))
+      )
+      scale(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .welcome-page,
+  .surprise-page {
+    padding: 35px 20px;
+  }
+
+  .cake-page {
+    padding: 35px 10px;
+  }
+
+  .letter-preview {
+    padding: 20px;
+  }
+
+  .candles {
+    gap: 17px;
+  }
+
+  .cake-top {
+    width: 205px;
+  }
+
+  .cake-middle {
+    width: 235px;
+  }
+
+  .cake-bottom {
+    width: 260px;
+  }
+
+  .cake-plate {
+    width: 285px;
+  }
+
+  .cake-decoration {
+    font-size: 15px;
+  }
+}
+
+/* RUNAWAY BACK BUTTON */
+
+.runaway-back {
+  transition: left 0.18s ease, top 0.18s ease;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(75, 48, 25, 0.2);
+}
+
+/* BIRTHDAY POPUP OVERLAY */
+
+.birthday-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(48, 29, 19, 0.55);
+  overflow: hidden;
+}
+
+/* DROPPING CARD */
+
+.birthday-popup {
+  width: 100%;
+  max-width: 490px;
+  padding: 40px 30px;
+  background: #fff8e9;
+  border: 2px solid #b99b70;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: dropCard 0.85s cubic-bezier(.2,1.4,.5,1) both;
+}
+
+@keyframes dropCard {
+  0% {
+    transform: translateY(-120vh) rotate(-8deg);
+    opacity: 0;
+  }
+  75% {
+    transform: translateY(12px) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.birthday-popup h1 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.birthday-popup h2 {
+  color: #805039;
+  font-size: 24px;
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.popup-decoration {
+  font-size: 30px;
+  color: #b18b60;
+  margin: 10px;
+}
+
+.wow-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #a05b48;
+  margin: 12px 0;
+}
+
+.popup-divider {
+  color: #b18b60;
+  margin: 18px 0;
+}
+
+.birthday-popup .final-note {
+  font-style: italic;
+  margin: 15px 0;
+}
+
+.birthday-popup .continue-button {
+  margin-top: 15px;
+  background: #79543b;
+  color: #fff8e9;
+  border: 1px solid #5d3e2c;
+  padding: 14px 25px;
+  font-size: 16px;
+}
+
+/* CONFETTI RAIN */
+
+.birthday-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.birthday-confetti span {
+  position: absolute;
+  left: calc((var(--i) * 17) % 100%);
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  background: #b88b5a;
+  animation: birthdayRain 3s linear infinite;
+  animation-delay: var(--delay);
+}
+
+.birthday-confetti span:nth-child(3n) {
+  background: #c77b78;
+}
+
+.birthday-confetti span:nth-child(3n + 1) {
+  background: #e5c99b;
+}
+
+.birthday-confetti span:nth-child(4n) {
+  background: #805044;
+}
+
+@keyframes birthdayRain {
+  0% {
+    transform: translate(0, -20px) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--drift), 110vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-popup {
+    padding: 30px 20px;
+  }
+
+  .birthday-popup h1 {
+    font-size: 34px;
+  }
+
+  .birthday-popup h2 {
+    font-size: 20px;
+  }
+}
+
+/* RUNAWAY BACK BUTTON */
+
+.runaway-back {
+  transition: left 0.18s ease, top 0.18s ease;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(75, 48, 25, 0.2);
+}
+
+/* BAD BOY NOTIFICATION */
+
+.bad-boy-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  width: max-content;
+  max-width: 90%;
+  background: #70452f;
+  color: #fff8e9;
+  padding: 15px 25px;
+  border: 2px dashed #e5c99b;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  animation: badBoyPop 0.35s ease;
+  pointer-events: none;
+}
+
+.bad-boy-message h2 {
+  color: #fff1d7;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.bad-boy-message p {
+  color: #f5dfbd;
+  font-size: 13px;
+}
+
+.bad-boy-message strong {
+  display: block;
+  color: #f4c58d;
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+@keyframes badBoyPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* BIRTHDAY POPUP */
+
+.birthday-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(48, 29, 19, 0.55);
+  overflow: hidden;
+}
+
+.birthday-popup {
+  width: 100%;
+  max-width: 490px;
+  padding: 40px 30px;
+  background: #fff8e9;
+  border: 2px solid #b99b70;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: dropCard 0.85s cubic-bezier(.2,1.4,.5,1) both;
+}
+
+@keyframes dropCard {
+  0% {
+    transform: translateY(-120vh) rotate(-8deg);
+    opacity: 0;
+  }
+  75% {
+    transform: translateY(12px) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.birthday-popup h1 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.birthday-popup h2 {
+  color: #805039;
+  font-size: 24px;
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.popup-decoration {
+  font-size: 30px;
+  color: #b18b60;
+  margin: 10px;
+}
+
+.wow-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #a05b48;
+  margin: 12px 0;
+}
+
+.popup-divider {
+  color: #b18b60;
+  margin: 18px 0;
+}
+
+.birthday-popup .final-note {
+  font-style: italic;
+  margin: 15px 0;
+}
+
+.birthday-popup .continue-button {
+  margin-top: 15px;
+  background: #79543b;
+  color: #fff8e9;
+  border: 1px solid #5d3e2c;
+  padding: 14px 25px;
+  font-size: 16px;
+}
+
+.birthday-popup button:hover {
+  transform: scale(1.07);
+}
+
+/* CONFETTI */
+
+.birthday-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.birthday-confetti span {
+  position: absolute;
+  left: calc((var(--i) * 17) % 100%);
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  background: #b88b5a;
+  animation: birthdayRain 3s linear infinite;
+  animation-delay: var(--delay);
+}
+
+.birthday-confetti span:nth-child(3n) {
+  background: #c77b78;
+}
+
+.birthday-confetti span:nth-child(3n + 1) {
+  background: #e5c99b;
+}
+
+.birthday-confetti span:nth-child(4n) {
+  background: #805044;
+}
+
+@keyframes birthdayRain {
+  0% {
+    transform: translate(0, -20px) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--drift), 110vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}
+
+/* CAKE EATING GAME */
+
+.eating-cake {
+  font-size: 75px;
+  margin: 20px;
+  animation: cakeBounce 0.6s ease infinite alternate;
+}
+
+@keyframes cakeBounce {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+.bite-progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+  font-size: 25px;
+}
+
+.bite-progress span {
+  animation: reveal 0.3s ease;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .birthday-popup {
+    padding: 30px 20px;
+  }
+
+  .birthday-popup h1 {
+    font-size: 34px;
+  }
+
+  .birthday-popup h2 {
+    font-size: 20px;
+  }
+
+  .bad-boy-message {
+    top: 10px;
+    padding: 12px 18px;
+  }
+}
+
+/* Back button returns to its original position */
+/* .runaway-back {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  top: auto;
+  z-index: 50;
+  transition: top 0.18s ease, left 0.18s ease;
+  white-space: nowrap;
+}
+
+.runaway-back.back-dodging {
+  position: fixed;
+}
+
+/* Short BAD BOY notification */
+.bad-boy-message {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: #542b2b;
+  color: #fff4df;
+  padding: 14px 26px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #0003;
+  animation: badBoyPop 0.2s ease-out;
+  pointer-events: none;
+}
+
+.bad-boy-message h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+@keyframes badBoyPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Eating the same birthday cake */
+.cake-eating {
+  transition: transform 0.3s ease;
+}
+
+.eat-cake-area {
+  margin-top: 24px;
+  text-align: center;
+  animation: badBoyPop 0.3s ease;
+}
+
+.eat-cake-area h2 {
+  color: #542b2b;
+  margin-bottom: 8px;
+}
+
+.eat-cake-area p {
+  color: #72513b;
+}
+
+.bite-progress {
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.cake-finished {
+  color: #8b3a3a;
+  animation: cakeFinish 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes cakeFinish {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.completion-message {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #f5e8d3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.completion-message h1 {
+  color: #713d32;
+}
+
+.completion-message p {
+  color: #72513b;
+}
+
+@media (max-width: 600px) {
+  .runaway-back {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .bad-boy-message h2 {
+    font-size: 17px;
+  }
+}
+
+/* Cursor trail */
+.cursor-particle {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  animation: cursorFade 0.65s ease-out forwards;
+}
+
+@keyframes cursorFade {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+}
+
+/* RUNAWAY BACK BUTTON */
+
+.runaway-back {
+  transition: left 0.18s ease, top 0.18s ease;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(75, 48, 25, 0.2);
+}
+
+/* BAD BOY NOTIFICATION */
+
+.bad-boy-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  width: max-content;
+  max-width: 90%;
+  background: #70452f;
+  color: #fff8e9;
+  padding: 15px 25px;
+  border: 2px dashed #e5c99b;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  animation: badBoyPop 0.35s ease;
+  pointer-events: none;
+}
+
+.bad-boy-message h2 {
+  color: #fff1d7;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.bad-boy-message p {
+  color: #f5dfbd;
+  font-size: 13px;
+}
+
+.bad-boy-message strong {
+  display: block;
+  color: #f4c58d;
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+@keyframes badBoyPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* BIRTHDAY POPUP */
+
+.birthday-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(48, 29, 19, 0.55);
+  overflow: hidden;
+}
+
+.birthday-popup {
+  width: 100%;
+  max-width: 490px;
+  padding: 40px 30px;
+  background: #fff8e9;
+  border: 2px solid #b99b70;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: dropCard 0.85s cubic-bezier(.2,1.4,.5,1) both;
+}
+
+@keyframes dropCard {
+  0% {
+    transform: translateY(-120vh) rotate(-8deg);
+    opacity: 0;
+  }
+  75% {
+    transform: translateY(12px) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.birthday-popup h1 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.birthday-popup h2 {
+  color: #805039;
+  font-size: 24px;
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.popup-decoration {
+  font-size: 30px;
+  color: #b18b60;
+  margin: 10px;
+}
+
+.wow-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #a05b48;
+  margin: 12px 0;
+}
+
+.popup-divider {
+  color: #b18b60;
+  margin: 18px 0;
+}
+
+.birthday-popup .final-note {
+  font-style: italic;
+  margin: 15px 0;
+}
+
+.birthday-popup .continue-button {
+  margin-top: 15px;
+  background: #79543b;
+  color: #fff8e9;
+  border: 1px solid #5d3e2c;
+  padding: 14px 25px;
+  font-size: 16px;
+}
+
+.birthday-popup button:hover {
+  transform: scale(1.07);
+}
+
+/* CONFETTI */
+
+.birthday-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.birthday-confetti span {
+  position: absolute;
+  left: calc((var(--i) * 17) % 100%);
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  background: #b88b5a;
+  animation: birthdayRain 3s linear infinite;
+  animation-delay: var(--delay);
+}
+
+.birthday-confetti span:nth-child(3n) {
+  background: #c77b78;
+}
+
+.birthday-confetti span:nth-child(3n + 1) {
+  background: #e5c99b;
+}
+
+.birthday-confetti span:nth-child(4n) {
+  background: #805044;
+}
+
+@keyframes birthdayRain {
+  0% {
+    transform: translate(0, -20px) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--drift), 110vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}
+
+/* CAKE EATING GAME */
+
+.eating-cake {
+  font-size: 75px;
+  margin: 20px;
+  animation: cakeBounce 0.6s ease infinite alternate;
+}
+
+@keyframes cakeBounce {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+.bite-progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+  font-size: 25px;
+}
+
+.bite-progress span {
+  animation: reveal 0.3s ease;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .birthday-popup {
+    padding: 30px 20px;
+  }
+
+  .birthday-popup h1 {
+    font-size: 34px;
+  }
+
+  .birthday-popup h2 {
+    font-size: 20px;
+  }
+
+  .bad-boy-message {
+    top: 10px;
+    padding: 12px 18px;
+  }
+}
+
+
+/* Back button: original position */
+.runaway-back {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  top: auto;
+  z-index: 1000;
+  background: #79543b;
+  color: #fff8e9;
+  border: 1px solid #5d3e2c;
+  padding: 12px 22px;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: top 0.18s ease, left 0.18s ease;
+  box-shadow: 0 5px 15px rgba(75, 48, 25, 0.2);
+}
+
+.runaway-back:hover {
+  background: #503522;
+}
+
+/* Eating game */
+.eat-cake-area {
+  margin-top: 20px;
+  text-align: center;
+  animation: reveal 0.4s ease;
+}
+
+.eat-cake-area h2 {
+  color: #70452f;
+  margin-bottom: 8px;
+}
+
+.eat-cake-area button {
+  background: #79543b;
+  color: #fff8e9;
+  border: 1px solid #5d3e2c;
+  padding: 13px 24px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.cake-finished {
+  color: #8b3a3a;
+  animation: cakeFinish 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes cakeFinish {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@media (max-width: 480px) {
+  .runaway-back {
+    bottom: 14px;
+    left: 14px;
+  }
+} */
+
+/* SMALL BACK BUTTON - ALWAYS RETURNS TO BOTTOM LEFT */
+
+.runaway-back {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  top: auto;
+  z-index: 1001;
+  padding: 7px 13px;
+  font-size: 12px;
+  border-radius: 5px;
+  white-space: nowrap;
+  transition: left 0.2s ease, top 0.2s ease;
+  box-shadow: 0 4px 12px rgba(75, 48, 25, 0.2);
+}
+
+.runaway-back.back-dodging {
+  bottom: auto;
+}
+
+/* BAD BOY MESSAGE - ONE SECOND */
+
+.bad-boy-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  width: max-content;
+  max-width: 90%;
+  background: #70452f;
+  color: #fff8e9;
+  padding: 12px 22px;
+  border: 2px dashed #e5c99b;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  pointer-events: none;
+  animation: badBoyPop 0.25s ease;
+}
+
+.bad-boy-message h2 {
+  color: #fff1d7;
+  font-size: 19px;
+  margin: 0;
+}
+
+.bad-boy-message p {
+  color: #f5dfbd;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+@keyframes badBoyPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -15px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* THE CAKE SHRINKS AFTER EACH BITE */
+
+.cake-eating-popup {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.cake-eating-popup .cake-scene {
+  margin: 8px auto;
+  transform-origin: center center;
+}
+
+.cake-eating-popup .candles {
+  pointer-events: none;
+}
+
+.cake-eating-popup .candle {
+  cursor: default;
+}
+
+.bite-count {
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px 0;
+  color: #805039;
+}
+
+.bite-progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0;
+  font-size: 23px;
+}
+
+.bite-progress span {
+  animation: reveal 0.3s ease;
+}
+
+.cake-finished {
+  color: #a05b48;
+  animation: cakeFinish 0.7s ease-in-out infinite alternate;
+}
+
+.cake-finished-emoji {
+  font-size: 65px;
+  margin: 15px;
+}
+
+@keyframes cakeFinish {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .runaway-back {
+    bottom: 12px;
+    left: 12px;
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+
+  .bad-boy-message {
+    top: 10px;
+    padding: 10px 16px;
+  }
+
+  .cake-eating-popup {
+    padding: 22px 14px;
+  }
+
+  .cake-eating-popup .cake-scene {
+    margin: 0 auto;
+  }
+}
+
+/* MAKE THE CAKE ITSELF CLICKABLE */
+
+.eatable-cake {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 10px 0;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.eatable-cake:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: scale(1.02);
+}
+
+.eatable-cake .cake-scene {
+  transition: transform 0.35s ease;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.tap-hint {
+  display: inline-block;
+  margin-top: 12px;
+  color: #9a6348;
+  font-size: 13px;
+  letter-spacing: 2px;
+  animation: tapPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes tapPulse {
+  from { transform: translateY(0); opacity: 0.65; }
+  to { transform: translateY(-5px); opacity: 1; }
+}
+
+.cake-eating-popup {
+  position: relative;
+  z-index: 2;
+}
+
+.cake-eating-popup .cake-scene {
+  margin: 0 auto;
+}
+
+.bite-count {
+  color: #8a5b43;
+  font-weight: 600;
+  margin: 12px 0;
+  animation: reveal 0.3s ease;
+}
+
+.birthday-overlay {
+  z-index: 2000;
+}
+
+.birthday-confetti {
+  z-index: 1;
+}
+
+.birthday-popup {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  .eatable-cake {
+    transform: scale(0.88);
+    margin: -10px 0;
+  }
+}
+
+/* REAL FALLING CONFETTI */
+
+.birthday-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.birthday-confetti span {
+  position: absolute;
+  top: -25px;
+  left: calc(var(--i) * 1%);
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confettiFall 3.5s linear var(--delay) infinite;
+}
+
+.birthday-confetti span:nth-child(6n) {
+  background: #c77b78;
+}
+
+.birthday-confetti span:nth-child(6n + 1) {
+  background: #e5c99b;
+}
+
+.birthday-confetti span:nth-child(6n + 2) {
+  background: #805044;
+}
+
+.birthday-confetti span:nth-child(6n + 3) {
+  background: #d9a7a0;
+}
+
+.birthday-confetti span:nth-child(6n + 4) {
+  background: #d6b85a;
+}
+
+.birthday-confetti span:nth-child(6n + 5) {
+  background: #b88b5a;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+    opacity: 0.8;
+  }
+}
+
+/* CONFETTI LAYERING */
+
+.birthday-overlay {
+  z-index: 2000;
+}
+
+.birthday-popup {
+  position: relative;
+  z-index: 2;
+}
+
+/* CAKE EATING */
+
+.eatable-cake {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 10px 0;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.eatable-cake:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: scale(1.02);
+}
+
+.eatable-cake .cake-scene {
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.tap-hint {
+  display: inline-block;
+  margin-top: 12px;
+  color: #9a6348;
+  font-size: 13px;
+  letter-spacing: 2px;
+  animation: tapPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes tapPulse {
+  from {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+
+  to {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.cake-eating-popup {
+  position: relative;
+  z-index: 2;
+}
+
+.bite-count {
+  color: #8a5b43;
+  font-weight: 600;
+  margin: 12px 0;
+  animation: reveal 0.3s ease;
+}
+
+/* FINAL ENDING PAGE */
+
+.final-ending-page {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  background: #f6eddf;
+  text-align: center;
+}
+
+.final-ending-content {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 100%);
+  padding: 45px 25px;
+  border: 1px solid #c9a77c;
+  outline: 5px double #c9a77c;
+  outline-offset: 7px;
+  background: #fffaf1;
+  color: #704b3c;
+  animation: endingAppear 0.8s ease both;
+}
+
+.final-ending-content h1 {
+  color: #704b3c;
+  font-size: clamp(28px, 6vw, 43px);
+  margin: 18px 0;
+}
+
+.final-ending-content h2 {
+  font-size: 23px;
+  margin: 15px 0;
+}
+
+.final-ending-content p {
+  line-height: 1.8;
+}
+
+.ending-cake {
+  font-size: 65px;
+  margin: 20px 0;
+  animation: cakeBounce 1s ease-in-out infinite alternate;
+}
+
+.ending-decoration {
+  color: #b88b5a;
+  font-size: 25px;
+  letter-spacing: 8px;
+  margin: 15px 0;
+}
+
+.ending-signature {
+  margin-top: 25px;
+  font-style: italic;
+}
+
+@keyframes endingAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cakeBounce {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 480px) {
+  .eatable-cake {
+    transform: scale(0.88);
+    margin: -10px 0;
+  }
+
+  .final-ending-content {
+    padding: 30px 18px;
+  }
+}
